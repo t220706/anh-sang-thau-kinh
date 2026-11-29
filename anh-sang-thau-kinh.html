@@ -30,7 +30,76 @@
 <script>(function(){const p=document.getElementById('panel'),o=document.getElementById('lensBtn'),c=document.getElementById('closeBtn');function s(v){p.classList.toggle('open',v);o.setAttribute('aria-expanded',v)}o.onclick=()=>s(1);c.onclick=()=>s(0);document.onkeydown=e=>{if(e.key==='Escape')s(0)}})();</script>
 
 <script id="interactive-lens-script">
-(function(){const svg=document.getElementById("lensSvg"),type=document.getElementById("lensType"),od=document.getElementById("objectDistance"),fl=document.getElementById("focalLength"),odOut=document.getElementById("objectDistanceOut"),flOut=document.getElementById("focalLengthOut"),result=document.getElementById("lensResult"),panel=document.getElementById("panel");const NS="http://www.w3.org/2000/svg";function el(n,a,t){const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(t)x.textContent=t;return x}function draw(){const conv=type.value==="conv",d=+od.value,f0=+fl.value,f=conv?f0:-f0,di=1/(1/f-1/d),m=-di/d,center=380,axis=190,scale=2.4,ox=center-d*scale,ix=center+di*scale;odOut.value=d;flOut.value=f0;svg.innerHTML="";svg.appendChild(el("rect",{x:0,y:0,width:760,height:330,fill:"#f0f9ff"}));svg.appendChild(el("line",{x:30,y:axis,x2:730,y2:axis,stroke:"#334155","stroke-width":2}));svg.appendChild(el("path",{d:conv?`M ${center} 38 Q ${center-28} ${axis} ${center} 292 Q ${center+28} ${axis} ${center} 38`:`M ${center} 38 Q ${center+28} ${axis} ${center} 292 Q ${center-28} ${axis} ${center} 38`,fill:conv?"#67e8f9":"#bae6fd","fill-opacity:.65,stroke:"#0891b2","stroke-width":3}));function arrow(x,h,c,dash){svg.appendChild(el("line",{x1:x,y1:axis,x2:x,y2:axis-h,stroke:c,"stroke-width":4,"stroke-dasharray":dash||""}));}arrow(ox,52,"#2563eb");if(Number.isFinite(ix)&&ix>40&&ix<720)arrow(ix,Math.abs(m)*52,di<0?"#16a34a":"#16a34a",di<0?"6 5":"");const topY=axis-52, endX=conv?Math.min(720,center+Math.min(120,Math.abs(di))*scale):Math.min(720,center+120);svg.appendChild(el("line",{x1:ox,y1:topY,x2:center,y2:topY,stroke:"#dc2626","stroke-width":2.5}));svg.appendChild(el("line",{x1:center,y1:topY,x2:endX,y2:conv?axis:topY-28,stroke:"#dc2626","stroke-width":2.5}));if(conv)svg.appendChild(el("line",{x1:ox,y1:topY,x2:center,y2:axis,stroke:"#f97316","stroke-width":2.5}));else svg.appendChild(el("line",{x1:center,y1:topY,x2:ox+90,y2:axis+18,stroke:"#f97316","stroke-width":2.5}));[center-f*scale,center+f0*scale].forEach((x,i)=>{if(x>25&&x<735){svg.appendChild(el("circle",{cx:x,cy:axis,r:5,fill:"#0f766e"}));svg.appendChild(el("text",{x:x-7,y:axis+25,fill:"#334155","font-size":15},i===0?"F":"F′"));}});svg.appendChild(el("text",{x:ox-16,y:axis-65,fill:"#1e3a8a","font-size":16},"Vật"));if(Number.isFinite(ix)&&ix>25&&ix<735)svg.appendChild(el("text",{x:ix-18,y:axis-(di<0?Math.abs(m)*52+15:Math.abs(m)*52+15),fill:"#166534","font-size":16},di<0?"Ảnh ảo":"Ảnh thật"));const kind=conv?(d>f0?(Math.abs(m)>1?"ảnh thật, ngược chiều và lớn hơn vật":"ảnh thật, ngược chiều và nhỏ hơn vật"):"ảnh ảo, cùng chiều và lớn hơn vật"):"ảnh ảo, cùng chiều và nhỏ hơn vật";result.innerHTML=`<b>Kết quả:</b> Với thấu kính ${conv?"hội tụ":"phân kì"}, ảnh là <b>${kind}</b>. Khoảng cách ảnh d′ ≈ <b>${Math.abs(di).toFixed(1)} cm</b>${di<0?" (ảnh ảo, ở cùng phía với vật)":""}.`;}[type,od,fl].forEach(x=>x.addEventListener("input",draw));document.getElementById("topicConv").onclick=()=>{type.value="conv";draw()};document.getElementById("topicDiv").onclick=()=>{type.value="div";draw()};document.getElementById("topicFormula").onclick=()=>{result.innerHTML="<b>Công thức:</b> 1/f = 1/d + 1/d′. Quy ước dấu: thấu kính phân kì có f &lt; 0; ảnh ảo có d′ &lt; 0."};document.getElementById("topicLight").onclick=()=>{document.getElementById("simBtn").click()};document.getElementById("simBtn").onclick=()=>{panel.classList.remove("open")};draw();})();
+(function () {
+  var svg = document.getElementById("lensSvg");
+  var type = document.getElementById("lensType");
+  var distance = document.getElementById("objectDistance");
+  var focal = document.getElementById("focalLength");
+  var distanceOut = document.getElementById("objectDistanceOut");
+  var focalOut = document.getElementById("focalLengthOut");
+  var result = document.getElementById("lensResult");
+  var panel = document.getElementById("panel");
+  var NS = "http://www.w3.org/2000/svg";
+  function node(name, attrs, text) {
+    var item = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (key) { item.setAttribute(key, attrs[key]); });
+    if (text !== undefined) item.textContent = text;
+    return item;
+  }
+  function draw() {
+    var converging = type.value === "conv";
+    var d = Number(distance.value);
+    var fAbs = Number(focal.value);
+    var f = converging ? fAbs : -fAbs;
+    var di = 1 / (1 / f - 1 / d);
+    var magnification = -di / d;
+    var center = 380, axis = 190, scale = 2.4;
+    var objectX = center - d * scale;
+    var imageX = center + di * scale;
+    distanceOut.value = d;
+    focalOut.value = fAbs;
+    svg.innerHTML = "";
+    svg.appendChild(node("rect", {x:0,y:0,width:760,height:330,fill:"#f0f9ff"}));
+    svg.appendChild(node("line", {x1:30,y1:axis,x2:730,y2:axis,stroke:"#334155","stroke-width":2}));
+    var lensPath = converging ? "M 380 38 Q 352 190 380 292 Q 408 190 380 38" : "M 380 38 Q 408 190 380 292 Q 352 190 380 38";
+    svg.appendChild(node("path", {d:lensPath,fill:converging?"#67e8f9":"#bae6fd","fill-opacity":0.65,stroke:"#0891b2","stroke-width":3}));
+    function arrow(x, height, color, dash) {
+      svg.appendChild(node("line", {x1:x,y1:axis,x2:x,y2:axis-height,stroke:color,"stroke-width":4,"stroke-dasharray":dash || ""}));
+    }
+    arrow(objectX, 52, "#2563eb", "");
+    if (isFinite(imageX) && imageX > 30 && imageX < 730) arrow(imageX, Math.abs(magnification) * 52, "#16a34a", di < 0 ? "6 5" : "");
+    var topY = axis - 52;
+    var endX = converging ? Math.min(720, center + Math.min(120, Math.abs(di)) * scale) : Math.min(720, center + 120);
+    svg.appendChild(node("line", {x1:objectX,y1:topY,x2:center,y2:topY,stroke:"#dc2626","stroke-width":2.5}));
+    svg.appendChild(node("line", {x1:center,y1:topY,x2:endX,y2:converging?axis:topY-28,stroke:"#dc2626","stroke-width":2.5}));
+    svg.appendChild(node("line", {x1:objectX,y1:topY,x2:center,y2:axis,stroke:"#f97316","stroke-width":2.5}));
+    var focusLeft = center - f * scale;
+    var focusRight = center + fAbs * scale;
+    [focusLeft, focusRight].forEach(function (x, index) {
+      if (x > 25 && x < 735) {
+        svg.appendChild(node("circle", {cx:x,cy:axis,r:5,fill:"#0f766e"}));
+        svg.appendChild(node("text", {x:x-7,y:axis+25,fill:"#334155","font-size":15}, index === 0 ? "F" : "F′"));
+      }
+    });
+    svg.appendChild(node("text", {x:Math.max(8,objectX-18),y:axis-65,fill:"#1e3a8a","font-size":16}, "Vật"));
+    if (isFinite(imageX) && imageX > 25 && imageX < 735) {
+      svg.appendChild(node("text", {x:imageX-22,y:axis-Math.abs(magnification)*52-14,fill:"#166534","font-size":16}, di < 0 ? "Ảnh ảo" : "Ảnh thật"));
+    }
+    var kind;
+    if (!converging) kind = "ảnh ảo, cùng chiều và nhỏ hơn vật";
+    else if (d <= fAbs) kind = "ảnh ảo, cùng chiều và lớn hơn vật";
+    else if (Math.abs(magnification) > 1) kind = "ảnh thật, ngược chiều và lớn hơn vật";
+    else kind = "ảnh thật, ngược chiều và nhỏ hơn vật";
+    result.innerHTML = "<b>Kết quả:</b> Với thấu kính " + (converging ? "hội tụ" : "phân kì") + ", ảnh là <b>" + kind + "</b>. Khoảng cách ảnh d′ ≈ <b>" + Math.abs(di).toFixed(1) + " cm</b>" + (di < 0 ? " (ảnh ảo, cùng phía với vật)" : "") + ".";
+  }
+  [type, distance, focal].forEach(function (item) { item.addEventListener("input", draw); });
+  document.getElementById("topicConv").onclick = function () { type.value = "conv"; draw(); };
+  document.getElementById("topicDiv").onclick = function () { type.value = "div"; draw(); };
+  document.getElementById("topicFormula").onclick = function () { result.innerHTML = "<b>Công thức:</b> 1/f = 1/d + 1/d′. Thấu kính phân kì có f &lt; 0; ảnh ảo có d′ &lt; 0."; };
+  document.getElementById("topicLight").onclick = function () { document.getElementById("simBtn").click(); };
+  document.getElementById("simBtn").onclick = function () { panel.classList.remove("open"); };
+  draw();
+}());
 </script>
 
 <script id="embedded-simulation-loader">
