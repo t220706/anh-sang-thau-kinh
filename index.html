@@ -1,103 +1,94 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ánh sáng</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ánh sáng</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#17324d;background:#eaf6fb}*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden}.sim{position:fixed;inset:0;border:0;width:100%;height:100%;background:#000}.toolbar{position:fixed;z-index:10;right:14px;top:14px;display:flex;gap:8px}.toolbar button{border:0;border-radius:999px;padding:11px 15px;background:#075985;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 3px 12px #0006}.toolbar button:hover{background:#0c4a6e}.lens-tools{margin:18px 0;padding:14px;background:#eff6ff;border:1px solid #bae6fd;border-radius:12px}.topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}.topic{border:1px solid #7dd3fc;background:#fff;border-radius:9px;padding:9px;text-align:center;font-weight:700;color:#075985}.topic.active{background:#0e7490;color:#fff}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.controls label{font-weight:600}.controls input,.controls select{accent-color:#075985}.controls output{display:inline-block;min-width:34px}.interactive-svg{width:100%;height:auto;background:#fff;border:1px solid #cbd5e1;border-radius:9px;margin-top:12px}.result{padding:10px 12px;background:#fff7ed;border-left:4px solid #f97316;border-radius:6px;margin-top:10px}.sim-button{background:#334155!important}.panel{display:none;position:fixed;z-index:20;inset:3vh 4vw;overflow:auto;background:#f8fafc;border:2px solid #0e7490;border-radius:16px;box-shadow:0 12px 40px #0008}.panel.open{display:block}.head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:15px 20px;background:linear-gradient(135deg,#0e7490,#075985);color:#fff}.head h1{font-size:22px;margin:0}.close{font-size:24px;background:#ffffff22;color:#fff;border:1px solid #ffffffaa;border-radius:8px;cursor:pointer}.body{padding:18px 22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px}.card h2{margin:0 0 8px;color:#075985;font-size:19px}.card p{margin:7px 0}.card ul{margin:8px 0;padding-left:20px}.diagram{display:block;width:100%;height:auto;background:#f0f9ff;border-radius:8px;margin:8px 0}.note{margin-top:16px;padding:12px 14px;background:#ecfeff;border-left:4px solid #0891b2;border-radius:6px}.formula{font-weight:700;color:#9a3412}@media(max-width:700px){.grid{grid-template-columns:1fr}.panel{inset:2vh 2vw}.head h1{font-size:18px}.toolbar{top:8px;right:8px}.toolbar button{padding:9px 12px;font-size:13px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#000;color:#111}.sim{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}.launcher{position:fixed;z-index:5;right:12px;top:12px;display:flex;gap:5px}.launcher button{border:1px solid #fff;border-radius:14px;padding:7px 11px;background:#075985;color:#fff;font-weight:bold;cursor:pointer;box-shadow:0 2px 7px #0008}.lens-screen{display:none;position:fixed;z-index:20;inset:0;background:#fff}.lens-screen.open{display:block}.lens-stage{position:absolute;inset:0 0 102px;background:#fff;overflow:hidden}.lens-svg{position:absolute;inset:0;width:100%;height:100%}.right-panel{position:absolute;right:16px;top:16px;width:230px;background:#eee;border:2px solid #777;border-radius:9px;padding:10px;box-shadow:0 2px 4px #0003;font-size:14px}.right-panel h2{font-size:15px;margin:0 0 8px}.right-panel label{display:block;margin:8px 0 4px}.right-panel select{float:right;width:120px}.right-panel input{width:100%;accent-color:#1785ad}.right-panel output{font-weight:bold}.readout{margin-top:8px;padding-top:7px;border-top:1px solid #aaa;line-height:1.3}.toolbox{position:absolute;left:14px;right:250px;bottom:12px;height:70px;border:2px solid #777;border-radius:9px;background:#eee;display:flex;align-items:center;gap:10px;padding:8px}.tool{height:52px;min-width:86px;border:1px solid #aaa;border-radius:5px;background:#ddd;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;font-weight:bold;color:#333}.tool.active{border:3px solid #168ab5;background:#fff}.lens-icon{width:20px;height:46px;border:3px solid #1191bd;border-radius:50%;margin-right:5px}.object-icon{height:36px;border-left:5px solid #2563eb}.nav{position:absolute;bottom:0;left:0;right:0;height:52px;background:#050505;color:#ddd;display:flex;align-items:center;gap:0}.nav-item{height:52px;min-width:115px;padding:5px 12px;text-align:center;cursor:pointer;border-right:1px solid #333;font-size:13px}.nav-item.active{background:#222;color:#fff}.nav-item .icon{font-size:21px;display:block;line-height:23px}.close{margin-left:auto;border:0;background:#111;color:#fff;font-size:24px;height:52px;width:55px;cursor:pointer}.help{position:absolute;right:13px;bottom:74px;width:42px;height:42px;border-radius:50%;background:#f2a01a;border:2px solid #fff;color:#fff;font-size:23px}.info-strip{position:absolute;left:14px;bottom:91px;color:#475569;font-size:13px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:700px){.right-panel{width:190px;right:8px;top:8px}.toolbox{right:8px;left:8px;bottom:62px;height:58px}.tool{min-width:62px;height:42px;font-size:11px}.info-strip{display:none}.nav-item{min-width:82px;padding:5px 4px;font-size:11px}}
 </style>
 </head>
 <body>
 <iframe class="sim" src="bending-light_vi.html" title="Mô phỏng Ánh sáng"></iframe>
-<div class="toolbar"><button id="simBtn" class="sim-button" type="button">Ánh sáng</button><button id="lensBtn" type="button">Sự tạo ảnh</button></div>
-<section id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="title">
-<div class="head"><h1 id="title">Sự tạo ảnh qua thấu kính</h1><button id="closeBtn" class="close" type="button" aria-label="Đóng">×</button></div>
-<div class="body">
-<div class="topic-grid" aria-label="Các phần trong Ánh sáng"><button class="topic active" type="button" id="topicLight">Ánh sáng</button><button class="topic" type="button" id="topicConv">Hội tụ</button><button class="topic" type="button" id="topicDiv">Phân kì</button><button class="topic" type="button" id="topicFormula">Công thức</button></div>
-<div class="lens-tools"><div class="controls"><label>Loại thấu kính <select id="lensType"><option value="conv">Hội tụ</option><option value="div">Phân kì</option></select></label><label>Vật cách <input id="objectDistance" type="range" min="10" max="100" value="50" step="1"><output id="objectDistanceOut">50</output> cm</label><label>Tiêu cự <input id="focalLength" type="range" min="10" max="40" value="20" step="1"><output id="focalLengthOut">20</output> cm</label></div><svg id="lensSvg" class="interactive-svg" viewBox="0 0 760 330" role="img" aria-label="Mô phỏng tương tác tạo ảnh qua thấu kính"></svg><div id="lensResult" class="result"></div></div>
-<p>Thấu kính làm lệch hướng tia sáng. Vị trí, kích thước và tính chất ảnh phụ thuộc vào loại thấu kính và khoảng cách từ vật đến thấu kính.</p>
-<div class="grid">
-<article class="card"><h2>Thấu kính hội tụ</h2>
-<svg class="diagram" viewBox="0 0 520 190" role="img" aria-label="Sơ đồ tạo ảnh qua thấu kính hội tụ"><defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#dc2626"/></marker></defs><line x1="20" y1="110" x2="500" y2="110" stroke="#334155"/><path d="M260 25Q230 110 260 175Q290 110 260 25" fill="#67e8f9" fill-opacity=".55" stroke="#0891b2" stroke-width="3"/><line x1="80" y1="110" x2="80" y2="55" stroke="#2563eb" stroke-width="4"/><path d="M80 55 260 55 390 110" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#a1)"/><path d="M80 55 260 110 390 110" fill="none" stroke="#f97316" stroke-width="2.5" marker-end="url(#a1)"/><line x1="390" y1="110" x2="390" y2="72" stroke="#16a34a" stroke-width="3" stroke-dasharray="5 4"/><text x="68" y="45" font-size="14" fill="#1e3a8a">Vật</text><text x="230" y="18" font-size="14" fill="#075985">Thấu kính</text><text x="365" y="63" font-size="14" fill="#166534">Ảnh thật</text><text x="250" y="130" font-size="13">F</text><text x="377" y="130" font-size="13">F′</text></svg>
-<p><b>Đặc điểm:</b> tia ló song song trục chính hội tụ tại tiêu điểm.</p><ul><li>Vật ngoài tiêu cự: ảnh thật, ngược chiều.</li><li>Vật trong tiêu cự: ảnh ảo, cùng chiều và lớn hơn vật.</li></ul></article>
-<article class="card"><h2>Thấu kính phân kì</h2>
-<svg class="diagram" viewBox="0 0 520 190" role="img" aria-label="Sơ đồ tạo ảnh qua thấu kính phân kì"><defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#dc2626"/></marker></defs><line x1="20" y1="110" x2="500" y2="110" stroke="#334155"/><path d="M260 25Q285 110 260 175Q235 110 260 25" fill="#bae6fd" fill-opacity=".7" stroke="#0284c7" stroke-width="3"/><line x1="80" y1="110" x2="80" y2="55" stroke="#2563eb" stroke-width="4"/><path d="M80 55 260 55 470 25" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#a2)"/><path d="M80 55 260 84 470 55" fill="none" stroke="#f97316" stroke-width="2.5" marker-end="url(#a2)"/><path d="M260 55 125 110" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/><line x1="125" y1="110" x2="125" y2="83" stroke="#16a34a" stroke-width="3" stroke-dasharray="5 4"/><text x="68" y="45" font-size="14" fill="#1e3a8a">Vật</text><text x="230" y="18" font-size="14" fill="#075985">Thấu kính</text><text x="85" y="76" font-size="14" fill="#166534">Ảnh ảo</text><text x="112" y="130" font-size="13">F</text></svg>
-<p><b>Đặc điểm:</b> tia ló phân kì; đường kéo dài đi qua tiêu điểm ở phía vật.</p><ul><li>Với vật thật, ảnh luôn ảo, cùng chiều và nhỏ hơn vật.</li><li>Ảnh nằm giữa thấu kính và tiêu điểm.</li></ul></article>
-</div>
-<div class="note"><b>Công thức thấu kính mỏng:</b> <span class="formula">1/f = 1/d + 1/d′</span>. Trong đó f là tiêu cự, d là khoảng cách từ vật đến thấu kính và d′ là khoảng cách từ ảnh đến thấu kính.</div>
-</div></section>
-<script>(function(){const p=document.getElementById('panel'),o=document.getElementById('lensBtn'),c=document.getElementById('closeBtn');function s(v){p.classList.toggle('open',v);o.setAttribute('aria-expanded',v)}o.onclick=()=>s(1);c.onclick=()=>s(0);document.onkeydown=e=>{if(e.key==='Escape')s(0)}})();</script>
-
-<script id="interactive-lens-script">
-(function () {
-  var svg = document.getElementById("lensSvg");
-  var type = document.getElementById("lensType");
-  var distance = document.getElementById("objectDistance");
-  var focal = document.getElementById("focalLength");
-  var distanceOut = document.getElementById("objectDistanceOut");
-  var focalOut = document.getElementById("focalLengthOut");
-  var result = document.getElementById("lensResult");
-  var panel = document.getElementById("panel");
-  var NS = "http://www.w3.org/2000/svg";
-  function node(name, attrs, text) {
-    var item = document.createElementNS(NS, name);
-    Object.keys(attrs).forEach(function (key) { item.setAttribute(key, attrs[key]); });
-    if (text !== undefined) item.textContent = text;
-    return item;
+<div class="launcher"><button id="simBtn" type="button">Ánh sáng</button><button id="lensBtn" type="button">Sự tạo ảnh</button></div>
+<section id="lensScreen" class="lens-screen" aria-label="Sự tạo ảnh qua thấu kính">
+  <div class="lens-stage">
+    <svg id="lensSvg" class="lens-svg" viewBox="0 0 1100 620" preserveAspectRatio="none" role="img" aria-label="Mô phỏng tia sáng qua thấu kính"></svg>
+    <div class="right-panel"><h2>Sự tạo ảnh</h2><label>Thấu kính <select id="lensType"><option value="conv">Hội tụ</option><option value="div">Phân kì</option></select></label><label>Khoảng cách vật <output id="distanceOut">50</output> cm</label><input id="distance" type="range" min="10" max="100" value="50"><label>Tiêu cự <output id="focalOut">20</output> cm</label><input id="focal" type="range" min="10" max="40" value="20"><div id="readout" class="readout"></div></div>
+    <div class="toolbox"><button class="tool active" id="toolObject"><span class="object-icon"></span>Vật</button><button class="tool" id="toolLens"><span class="lens-icon"></span>Thấu kính</button><button class="tool" id="toolRays">Tia đặc biệt</button><button class="tool" id="toolFormula">Công thức</button></div>
+    <button class="help" type="button" title="Đặt lại">↻</button>
+  </div>
+  <nav class="nav" aria-label="Các màn hình Ánh sáng"><div class="nav-item" id="navIntro"><span class="icon">⌂</span>Giới thiệu</div><div class="nav-item" id="navPrism"><span class="icon">△</span>Lăng kính</div><div class="nav-item active"><span class="icon">◉</span>Sự tạo ảnh</div><div class="nav-item" id="navTools"><span class="icon">⌕</span>Thêm dụng cụ</div><button class="close" id="closeLens" aria-label="Đóng">×</button></nav>
+</section>
+<script>
+(function(){
+  var screen=document.getElementById("lensScreen");
+  var frame=document.querySelector(".sim");
+  var svg=document.getElementById("lensSvg");
+  var type=document.getElementById("lensType");
+  var dist=document.getElementById("distance");
+  var foc=document.getElementById("focal");
+  var distOut=document.getElementById("distanceOut");
+  var focOut=document.getElementById("focalOut");
+  var readout=document.getElementById("readout");
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,text){
+    var x=document.createElementNS(NS,tag);
+    Object.keys(attrs).forEach(function(k){x.setAttribute(k,attrs[k]);});
+    if(text!==undefined){x.textContent=text;}
+    return x;
   }
-  function draw() {
-    var converging = type.value === "conv";
-    var d = Number(distance.value);
-    var fAbs = Number(focal.value);
-    var f = converging ? fAbs : -fAbs;
-    var di = 1 / (1 / f - 1 / d);
-    var magnification = -di / d;
-    var center = 380, axis = 190, scale = 2.4;
-    var objectX = center - d * scale;
-    var imageX = center + di * scale;
-    distanceOut.value = d;
-    focalOut.value = fAbs;
-    svg.innerHTML = "";
-    svg.appendChild(node("rect", {x:0,y:0,width:760,height:330,fill:"#f0f9ff"}));
-    svg.appendChild(node("line", {x1:30,y1:axis,x2:730,y2:axis,stroke:"#334155","stroke-width":2}));
-    var lensPath = converging ? "M 380 38 Q 352 190 380 292 Q 408 190 380 38" : "M 380 38 Q 408 190 380 292 Q 352 190 380 38";
-    svg.appendChild(node("path", {d:lensPath,fill:converging?"#67e8f9":"#bae6fd","fill-opacity":0.65,stroke:"#0891b2","stroke-width":3}));
-    function arrow(x, height, color, dash) {
-      svg.appendChild(node("line", {x1:x,y1:axis,x2:x,y2:axis-height,stroke:color,"stroke-width":4,"stroke-dasharray":dash || ""}));
-    }
-    arrow(objectX, 52, "#2563eb", "");
-    if (isFinite(imageX) && imageX > 30 && imageX < 730) arrow(imageX, Math.abs(magnification) * 52, "#16a34a", di < 0 ? "6 5" : "");
-    var topY = axis - 52;
-    var endX = converging ? Math.min(720, center + Math.min(120, Math.abs(di)) * scale) : Math.min(720, center + 120);
-    svg.appendChild(node("line", {x1:objectX,y1:topY,x2:center,y2:topY,stroke:"#dc2626","stroke-width":2.5}));
-    svg.appendChild(node("line", {x1:center,y1:topY,x2:endX,y2:converging?axis:topY-28,stroke:"#dc2626","stroke-width":2.5}));
-    svg.appendChild(node("line", {x1:objectX,y1:topY,x2:center,y2:axis,stroke:"#f97316","stroke-width":2.5}));
-    var focusLeft = center - f * scale;
-    var focusRight = center + fAbs * scale;
-    [focusLeft, focusRight].forEach(function (x, index) {
-      if (x > 25 && x < 735) {
-        svg.appendChild(node("circle", {cx:x,cy:axis,r:5,fill:"#0f766e"}));
-        svg.appendChild(node("text", {x:x-7,y:axis+25,fill:"#334155","font-size":15}, index === 0 ? "F" : "F′"));
+  function line(x1,y1,x2,y2,color,dash){
+    svg.appendChild(el("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:color,"stroke-width":3,"stroke-dasharray":dash||""}));
+  }
+  function draw(){
+    var converging=type.value==="conv";
+    var d=Number(dist.value);
+    var f0=Number(foc.value);
+    var f=converging?f0:-f0;
+    var imageDistance=1/(1/f-1/d);
+    var magnification=-imageDistance/d;
+    var cx=520,cy=285,scale=3.1;
+    var objectX=cx-d*scale;
+    var imageX=cx+imageDistance*scale;
+    distOut.value=d;
+    focOut.value=f0;
+    svg.innerHTML="";
+    svg.appendChild(el("rect",{x:0,y:0,width:1100,height:620,fill:"white"}));
+    line(35,cy,1070,cy,"#333","");
+    var lens=converging?"M 520 65 Q 485 285 520 505 Q 555 285 520 65":"M 520 65 Q 555 285 520 505 Q 485 285 520 65";
+    svg.appendChild(el("path",{d:lens,fill:converging?"#8fe7f3":"#bfe8f5","fill-opacity":".7",stroke:"#168ab5","stroke-width":"4"}));
+    var top=cy-80;
+    line(objectX,top,cx,top,"#d22","");
+    line(cx,top,Math.min(1060,cx+Math.abs(imageDistance)*scale),converging?cy:top-28,"#d22","");
+    line(objectX,top,cx,cy,"#ed7b18","");
+    line(cx,cy,Math.min(1060,cx+120),cy,"#ed7b18","");
+    if(objectX>35&&objectX<1060){line(objectX,cy,objectX,cy-80,"#2563eb","");}
+    if(imageX>35&&imageX<1060){line(imageX,cy,imageX,cy-Math.abs(magnification)*80,"#159447",imageDistance<0?"8 6":"");}
+    var leftFocus=cx-f*scale;
+    var rightFocus=cx+f0*scale;
+    [leftFocus,rightFocus].forEach(function(x,i){
+      if(x>35&&x<1060){
+        svg.appendChild(el("circle",{cx:x,cy:cy,r:7,fill:"#168b76"}));
+        svg.appendChild(el("text",{x:x-9,y:cy+32,"font-size":"18",fill:"#333"},i===0?"F":"F'"));
       }
     });
-    svg.appendChild(node("text", {x:Math.max(8,objectX-18),y:axis-65,fill:"#1e3a8a","font-size":16}, "Vật"));
-    if (isFinite(imageX) && imageX > 25 && imageX < 735) {
-      svg.appendChild(node("text", {x:imageX-22,y:axis-Math.abs(magnification)*52-14,fill:"#166534","font-size":16}, di < 0 ? "Ảnh ảo" : "Ảnh thật"));
-    }
+    svg.appendChild(el("text",{x:Math.max(15,objectX-25),y:cy-105,"font-size":"20",fill:"#174ea6"},"Vat"));
+    if(imageX>35&&imageX<1060){svg.appendChild(el("text",{x:imageX-30,y:cy-Math.abs(magnification)*80-18,"font-size":"20",fill:"#16803f"},imageDistance<0?"Anh ao":"Anh that"));}
     var kind;
-    if (!converging) kind = "ảnh ảo, cùng chiều và nhỏ hơn vật";
-    else if (d <= fAbs) kind = "ảnh ảo, cùng chiều và lớn hơn vật";
-    else if (Math.abs(magnification) > 1) kind = "ảnh thật, ngược chiều và lớn hơn vật";
-    else kind = "ảnh thật, ngược chiều và nhỏ hơn vật";
-    result.innerHTML = "<b>Kết quả:</b> Với thấu kính " + (converging ? "hội tụ" : "phân kì") + ", ảnh là <b>" + kind + "</b>. Khoảng cách ảnh d′ ≈ <b>" + Math.abs(di).toFixed(1) + " cm</b>" + (di < 0 ? " (ảnh ảo, cùng phía với vật)" : "") + ".";
+    if(!converging){kind="anh ao, cung chieu va nho hon vat";}
+    else if(d<=f0){kind="anh ao, cung chieu va lon hon vat";}
+    else if(Math.abs(magnification)>1){kind="anh that, nguoc chieu va lon hon vat";}
+    else{kind="anh that, nguoc chieu va nho hon vat";}
+    readout.innerHTML="<b>Ket qua</b><br>"+kind+"<br>d' = "+Math.abs(imageDistance).toFixed(1)+" cm"+(imageDistance<0?"<br>(anh ao, cung phia voi vat)":"");
   }
-  [type, distance, focal].forEach(function (item) { item.addEventListener("input", draw); });
-  document.getElementById("topicConv").onclick = function () { type.value = "conv"; draw(); };
-  document.getElementById("topicDiv").onclick = function () { type.value = "div"; draw(); };
-  document.getElementById("topicFormula").onclick = function () { result.innerHTML = "<b>Công thức:</b> 1/f = 1/d + 1/d′. Thấu kính phân kì có f &lt; 0; ảnh ảo có d′ &lt; 0."; };
-  document.getElementById("topicLight").onclick = function () { document.getElementById("simBtn").click(); };
-  document.getElementById("simBtn").onclick = function () { panel.classList.remove("open"); };
+  function openLens(){screen.classList.add("open");draw();}
+  document.getElementById("lensBtn").onclick=openLens;
+  document.getElementById("closeLens").onclick=function(){screen.classList.remove("open");};
+  document.getElementById("simBtn").onclick=function(){screen.classList.remove("open");};
+  [type,dist,foc].forEach(function(x){x.addEventListener("input",draw);});
+  document.querySelector(".help").onclick=function(){dist.value=50;foc.value=20;type.value="conv";draw();};
+  document.getElementById("toolFormula").onclick=function(){readout.innerHTML="<b>Cong thuc thau kinh</b><br>1/f = 1/d + 1/d'";};
+  document.getElementById("navIntro").onclick=function(){screen.classList.remove("open");};
+  document.getElementById("navPrism").onclick=function(){screen.classList.remove("open");};
   draw();
 }());
 </script>
