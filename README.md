@@ -1,6 +1,7 @@
-# Ánh sáng – Khúc xạ và sự tạo ảnh
+# Ánh sáng – Sự tạo ảnh
 
-- `anh-sang-thau-kinh.html`: bản một tệp duy nhất, đã nhúng nguyên vẹn mô phỏng gốc và phần “Sự tạo ảnh” về thấu kính hội tụ, phân kì.
-- `index.html` + `bending-light_vi.html`: bản tách file; mô phỏng gốc được giữ nguyên.
+`anh-sang-thau-kinh.html` là bản một tệp duy nhất: mở trực tiếp để dùng. Trong màn hình Ánh sáng có thêm ô **Sự tạo ảnh** với mô phỏng tương tác thấu kính hội tụ/phân kì, thanh kéo vật cách thấu kính, tiêu cự và sơ đồ tia sáng cập nhật trực tiếp.
 
-Mở `anh-sang-thau-kinh.html` rồi bấm nút **Sự tạo ảnh**. Thông tin giấy phép PhET được giữ trong file gốc.
+`index.html` + `bending-light_vi.html` là bản tách file; file mô phỏng gốc được giữ nguyên byte-for-byte.
+
+Mô phỏng nền là PhET Interactive Simulations, University of Colorado Boulder; thông tin giấy phép được giữ trong dữ liệu mô phỏng gốc.
